@@ -323,6 +323,11 @@
         .btn-group::after { animation: none; display: none; }
       }
       .btn-note { font-size: .85rem; color: var(--ink-soft); text-align: center; margin: 12px 0 0; }
+
+      /* ---------- Entrada direta (sem responder) ---------- */
+      .skip-card { text-align: center; }
+      .skip-text { margin: 0 0 16px; font-size: 1.02rem; font-weight: 600; color: var(--ink); }
+      .skip-text strong { color: var(--gold-text); }
       .cta-wrap { position: relative; margin-top: 14px; }
       .btn-badge {
         position: absolute; top: -12px; right: 12px; z-index: 3;
@@ -381,6 +386,21 @@
         <h1>Nesse grupo, é <em>você</em> quem escolhe as promoções.</h1>
         <p>Economize nas compras online: responda 2 perguntinhas e receba todo dia <strong>ofertas, cupons e descontos</strong>.</p>
       </header>
+
+      <!-- Entrada direta (sem responder) -->
+      <section class="card skip-card" aria-label="Entrar no grupo sem responder">
+        <p class="skip-text">Se quiser, preencha abaixo os itens que você quer ver promoções no grupo. Se não, <strong>basta clicar e entrar no grupo</strong> — não precisa responder nada.</p>
+        <div class="cta-wrap">
+          <span class="btn-badge">100% grátis</span>
+          <a class="btn btn-group" id="btnSkip" href="https://chat.whatsapp.com/FbCPxUO4VtpE4IynidBttD" target="_blank" rel="noopener">
+            <span class="btn-main">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+              Entrar no grupo agora
+            </span>
+            <span class="btn-sub">Sem responder nada — direto pro grupo</span>
+          </a>
+        </div>
+      </section>
 
       <!-- Pergunta 1 -->
       <section class="card" aria-labelledby="q1-title">
@@ -568,6 +588,18 @@
             summary.classList.remove("show");
           }
 
+        }
+
+        var btnSkip = document.getElementById("btnSkip");
+        if (btnSkip) {
+          btnSkip.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (window.fbq) {
+              fbq('track', 'Lead', {content_name: 'Quiz Achados Que Valem', source: 'botao_topo_sem_resposta'});
+              fbq('trackCustom', 'CliqueEntrarGrupo', {source: 'botao_topo', destination: 'Grupo', content_name: 'Quiz Achados Que Valem', skipped: true});
+            }
+            window.location.href = GROUP_LINK;
+          });
         }
 
         btnGroup.addEventListener("click", function (e) {
