@@ -388,19 +388,19 @@
           <span class="step-num">1</span>
           <h2 id="q1-title">Onde você prefere comprar?</h2>
         </div>
-        <p class="step-sub">Toque na loja que você mais usa.</p>
-        <div class="platforms" role="radiogroup" aria-label="Loja ou plataforma">
-          <button type="button" class="platform" data-value="Shopee" role="radio" aria-checked="false">
+        <p class="step-sub">Toque nas lojas que você mais usa. Pode escolher mais de uma.</p>
+        <div class="platforms" role="group" aria-label="Lojas ou plataformas">
+          <button type="button" class="platform" data-value="Shopee" role="checkbox" aria-checked="false">
             <span class="p-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
             <span class="p-logo">S</span>
             Shopee
           </button>
-          <button type="button" class="platform" data-value="Mercado Livre" role="radio" aria-checked="false">
+          <button type="button" class="platform" data-value="Mercado Livre" role="checkbox" aria-checked="false">
             <span class="p-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
             <span class="p-logo">ML</span>
             Mercado Livre
           </button>
-          <button type="button" class="platform" data-value="TikTok Shop" role="radio" aria-checked="false">
+          <button type="button" class="platform" data-value="TikTok Shop" role="checkbox" aria-checked="false">
             <span class="p-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
             <span class="p-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.1 2.7-2.9V3h3.1Z"/></svg></span>
             TikTok Shop
@@ -430,7 +430,7 @@
         <h2 id="finish-title">Pronto! Agora é só entrar no grupo</h2>
         <p>Suas escolhas já vão junto. É só confirmar no WhatsApp.</p>
         <div class="summary" id="summary"></div>
-        <p class="hint" id="hint">Falta pouco: escolha a loja na pergunta 1 e toque em pelo menos um produto (ou digite o que você procura) na pergunta 2.</p>
+        <p class="hint" id="hint">Falta pouco: escolha pelo menos uma loja na pergunta 1 e toque em pelo menos um produto (ou digite o que você procura) na pergunta 2.</p>
         <div class="spots">
           <div class="spots-top"><span>Vagas preenchidas hoje</span><b id="spotsPct">95%</b></div>
           <div class="spots-bar"><i id="spotsFill"></i></div>
@@ -455,7 +455,7 @@
 
     <script>
       (function () {
-        var TONE_WHATSAPP = "5547891939975";
+        var TONE_WHATSAPP = "5547989193975";
         var GROUP_LINK = "https://chat.whatsapp.com/FbCPxUO4VtpE4IynidBttD";
 
         var ICONS = {
@@ -514,16 +514,14 @@
           grid.appendChild(b);
         });
 
-        var selectedPlatform = "";
+        var selectedPlatforms = [];
         document.querySelectorAll(".platform").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            document.querySelectorAll(".platform").forEach(function (o) {
-              o.classList.remove("selected");
-              o.setAttribute("aria-checked", "false");
-            });
-            btn.classList.add("selected");
-            btn.setAttribute("aria-checked", "true");
-            selectedPlatform = btn.dataset.value;
+            var on = btn.classList.toggle("selected");
+            btn.setAttribute("aria-checked", on ? "true" : "false");
+            var i = selectedPlatforms.indexOf(btn.dataset.value);
+            if (on && i === -1) selectedPlatforms.push(btn.dataset.value);
+            if (!on && i !== -1) selectedPlatforms.splice(i, 1);
             refresh();
           });
         });
@@ -549,17 +547,17 @@
           var other = otherInput.value.trim();
           counter.innerHTML = "<b>" + list.length + "</b> selecionado" + (list.length === 1 ? "" : "s");
 
-          var valid = selectedPlatform !== "" && (list.length > 0 || other !== "");
+          var valid = selectedPlatforms.length > 0 && (list.length > 0 || other !== "");
           if (valid && !completedFired && window.fbq) {
             completedFired = true;
-            fbq('trackCustom', 'QuizCompleted', {content_name: 'Quiz Achados Que Valem', platform: selectedPlatform, products: list.join(', '), other: other});
+            fbq('trackCustom', 'QuizCompleted', {content_name: 'Quiz Achados Que Valem', platform: selectedPlatforms.join(', '), products: list.join(', '), other: other});
           }
           btnGroup.classList.toggle("disabled", !valid);
           if (valid) hint.classList.remove("show");
 
-          if (selectedPlatform || list.length || other) {
+          if (selectedPlatforms.length || list.length || other) {
             var parts = [];
-            if (selectedPlatform) parts.push("Loja: <b>" + selectedPlatform + "</b>");
+            if (selectedPlatforms.length) parts.push((selectedPlatforms.length === 1 ? "Loja: <b>" : "Lojas: <b>") + selectedPlatforms.join(", ") + "</b>");
             if (list.length) parts.push("Produtos: <b>" + list.join(", ") + "</b>");
             if (other) parts.push("Também procuro: <b>" + other.replace(/</g, "&lt;") + "</b>");
             summary.innerHTML = parts.join("<br>");
@@ -569,7 +567,7 @@
           }
 
           if (valid) {
-            var lines = ["Olá! Acabei de responder o quiz do grupo #01 Achados Que Valem.", "", "Loja que eu prefiro: " + selectedPlatform];
+            var lines = ["Olá! Acabei de responder o quiz do grupo #01 Achados Que Valem.", "", (selectedPlatforms.length === 1 ? "Loja que eu prefiro: " : "Lojas que eu prefiro: ") + selectedPlatforms.join(", ")];
             if (list.length) {
               lines.push("", "Produtos que eu quero ver em promoção:");
               list.forEach(function (n) { lines.push("• " + n); });
@@ -593,7 +591,7 @@
           var waUrl = currentWaUrl;
           if (window.fbq) {
             fbq('track', 'Lead', {content_name: 'Quiz Achados Que Valem', source: 'botao_grupo'});
-            fbq('trackCustom', 'CliqueGrupoWhatsApp', {source: 'botao', destination: 'WhatsApp', content_name: 'Quiz Achados Que Valem', platform: selectedPlatform, products: chosen().join(', ')});
+            fbq('trackCustom', 'CliqueGrupoWhatsApp', {source: 'botao', destination: 'WhatsApp', content_name: 'Quiz Achados Que Valem', platform: selectedPlatforms.join(', '), products: chosen().join(', ')});
           }
           if (waUrl) {
             window.open(waUrl, "_blank", "noopener");
