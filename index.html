@@ -455,7 +455,10 @@
 
     <script>
       (function () {
-        var TONE_WHATSAPP = "5547989193975";
+        var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeZu_KH4qXp1z9ooV8ZlYZOIWNO8Ybq-zy2EtXGCuWhK7jTeA/formResponse";
+        var ENTRY_LOJAS = "entry.479841914";
+        var ENTRY_PRODUTOS = "entry.44168836";
+        var ENTRY_OUTRO = "entry.188792734";
         var GROUP_LINK = "https://chat.whatsapp.com/FbCPxUO4VtpE4IynidBttD";
 
         var ICONS = {
@@ -533,7 +536,6 @@
         var summary = document.getElementById("summary");
         var hint = document.getElementById("hint");
         var btnGroup = document.getElementById("btnGroup");
-        var currentWaUrl = "";
         var completedFired = false;
 
         function chosen() {
@@ -566,18 +568,6 @@
             summary.classList.remove("show");
           }
 
-          if (valid) {
-            var lines = ["Olá! Acabei de responder o quiz do grupo #01 Achados Que Valem.", "", (selectedPlatforms.length === 1 ? "Loja que eu prefiro: " : "Lojas que eu prefiro: ") + selectedPlatforms.join(", ")];
-            if (list.length) {
-              lines.push("", "Produtos que eu quero ver em promoção:");
-              list.forEach(function (n) { lines.push("• " + n); });
-            }
-            if (other) lines.push("", "Também estou procurando: " + other);
-            lines.push("", "Vou entrar no grupo agora e ficar de olho nas promoções de hoje!");
-            currentWaUrl = "https://wa.me/" + TONE_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
-          } else {
-            currentWaUrl = "";
-          }
         }
 
         btnGroup.addEventListener("click", function (e) {
@@ -588,17 +578,22 @@
             return;
           }
           e.preventDefault();
-          var waUrl = currentWaUrl;
+          var params = new URLSearchParams();
+          params.append(ENTRY_LOJAS, selectedPlatforms.join(", "));
+          params.append(ENTRY_PRODUTOS, chosen().join(", "));
+          var otherText = otherInput.value.trim();
+          if (otherText) params.append(ENTRY_OUTRO, otherText);
+          var body = params.toString();
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(FORM_URL, new Blob([body], {type: "application/x-www-form-urlencoded"}));
+          } else {
+            fetch(FORM_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body}).catch(function () {});
+          }
           if (window.fbq) {
             fbq('track', 'Lead', {content_name: 'Quiz Achados Que Valem', source: 'botao_grupo'});
-            fbq('trackCustom', 'CliqueGrupoWhatsApp', {source: 'botao', destination: 'WhatsApp', content_name: 'Quiz Achados Que Valem', platform: selectedPlatforms.join(', '), products: chosen().join(', ')});
+            fbq('trackCustom', 'CliqueEntrarGrupo', {source: 'botao', destination: 'Grupo', content_name: 'Quiz Achados Que Valem', platform: selectedPlatforms.join(', '), products: chosen().join(', ')});
           }
-          if (waUrl) {
-            window.open(waUrl, "_blank", "noopener");
-          }
-          setTimeout(function () {
-            window.location.href = GROUP_LINK;
-          }, waUrl ? 500 : 0);
+          window.location.href = GROUP_LINK;
         });
 
         btnGroup.href = GROUP_LINK;
