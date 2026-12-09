@@ -325,8 +325,8 @@
       .btn-note { font-size: .85rem; color: var(--ink-soft); text-align: center; margin: 12px 0 0; }
 
       /* ---------- Entrada direta (sem responder) ---------- */
-      .skip-card { text-align: center; }
-      .skip-text { margin: 0 0 16px; font-size: 1.02rem; font-weight: 600; color: var(--ink); }
+      .skip-card { text-align: center; background: linear-gradient(180deg, #fff8e1, #fffdf4); border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(217,169,31,.14), var(--shadow); }
+      .skip-text { margin: 0; font-size: 1.32rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
       .skip-text strong { color: var(--gold-text); }
       .cta-wrap { position: relative; margin-top: 14px; }
       .btn-badge {
@@ -348,17 +348,11 @@
       .spots-left { margin: 8px 0 0; font-size: .95rem; font-weight: 800; color: #8a5a00; text-align: center; }
       .spots-left b { color: #c77f0a; }
       .btn-free { text-align: center; font-weight: 900; color: var(--gold-text); margin: 12px 0 0; font-size: .98rem; letter-spacing: .02em; }
-      .hint {
-        display: none;
-        margin: 0 0 14px;
-        background: #fff1e6;
-        border: 1px solid rgba(255, 138, 61, .6);
-        color: #b34700;
-        border-radius: 10px;
-        padding: 10px 12px;
-        font-size: .92rem; font-weight: 600;
-      }
-      .hint.show { display: block; }
+      .modal-overlay { position: fixed; inset: 0; background: rgba(4, 21, 13, .65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+      .modal-overlay.show { display: flex; }
+      .modal { background: #ffffff; border: 2px solid var(--gold); border-radius: 18px; box-shadow: var(--shadow); max-width: 420px; width: 100%; padding: 26px 20px 22px; text-align: center; }
+      .modal-text { margin: 0 0 20px; font-size: 1.18rem; font-weight: 800; line-height: 1.4; color: var(--ink); }
+      .modal-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 12px 30px; border-radius: 14px; border: none; cursor: pointer; background: linear-gradient(180deg, #2fe673, #1eb85a); color: #ffffff; font-weight: 900; font-size: 1.05rem; }
 
       footer { text-align: center; color: var(--ink-soft); font-size: .85rem; margin-top: 26px; }
       footer b { color: var(--gold); font-weight: 700; }
@@ -387,19 +381,9 @@
         <p>Economize nas compras online: responda 2 perguntinhas e receba todo dia <strong>ofertas, cupons e descontos</strong>.</p>
       </header>
 
-      <!-- Entrada direta (sem responder) -->
-      <section class="card skip-card" aria-label="Entrar no grupo sem responder">
-        <p class="skip-text"><strong>Marque abaixo o que você quer ver em promoção</strong> e depois clique para <strong>entrar no grupo</strong> no final da página. Se preferir entrar direto sem marcar nada, é só clicar no botão abaixo.</p>
-        <div class="cta-wrap">
-          <span class="btn-badge">100% grátis</span>
-          <a class="btn btn-group" id="btnSkip" href="https://chat.whatsapp.com/FbCPxUO4VtpE4IynidBttD" target="_blank" rel="noopener">
-            <span class="btn-main">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
-              Entrar no grupo agora
-            </span>
-            <span class="btn-sub">Sem responder nada — direto pro grupo</span>
-          </a>
-        </div>
+      <!-- Instrução — entrar só no final, após marcar -->
+      <section class="card skip-card" aria-label="Como entrar no grupo">
+        <p class="skip-text"><strong>Marque abaixo o que você quer ver em promoção</strong> e depois clique para <strong>entrar no grupo</strong> no final da página.</p>
       </section>
 
       <!-- Pergunta 1 -->
@@ -450,7 +434,6 @@
         <h2 id="finish-title">Pronto! Agora é só entrar no grupo</h2>
         <p>Suas escolhas já vão junto. É só confirmar no WhatsApp.</p>
         <div class="summary" id="summary"></div>
-        <p class="hint" id="hint">Falta pouco: escolha pelo menos uma loja na pergunta 1 e toque em pelo menos um produto (ou digite o que você procura) na pergunta 2.</p>
         <div class="spots">
           <div class="spots-top"><span>Vagas preenchidas hoje</span><b id="spotsPct">95%</b></div>
           <div class="spots-bar"><i id="spotsFill"></i></div>
@@ -471,6 +454,14 @@
       </section>
 
       <footer><b>Achados Que Valem</b> · Promoções novas todos os dias</footer>
+    </div>
+
+    <!-- Pop-up — tentar entrar sem marcar -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalText">
+      <div class="modal">
+        <p class="modal-text" id="modalText">Marque as opções que você gosta de ver em promoção antes de entrar no grupo.</p>
+        <button type="button" class="modal-btn" id="modalClose">Entendi</button>
+      </div>
     </div>
 
     <script>
@@ -554,8 +545,9 @@
 
         var counter = document.getElementById("counter");
         var summary = document.getElementById("summary");
-        var hint = document.getElementById("hint");
         var btnGroup = document.getElementById("btnGroup");
+        var modalOverlay = document.getElementById("modalOverlay");
+        var modalClose = document.getElementById("modalClose");
         var completedFired = false;
 
         function chosen() {
@@ -575,7 +567,6 @@
             fbq('trackCustom', 'QuizCompleted', {content_name: 'Quiz Achados Que Valem', platform: selectedPlatforms.join(', '), products: list.join(', '), other: other});
           }
           btnGroup.classList.toggle("disabled", !valid);
-          if (valid) hint.classList.remove("show");
 
           if (selectedPlatforms.length || list.length || other) {
             var parts = [];
@@ -590,23 +581,17 @@
 
         }
 
-        var btnSkip = document.getElementById("btnSkip");
-        if (btnSkip) {
-          btnSkip.addEventListener("click", function (e) {
-            e.preventDefault();
-            if (window.fbq) {
-              fbq('track', 'Lead', {content_name: 'Quiz Achados Que Valem', source: 'botao_topo_sem_resposta'});
-              fbq('trackCustom', 'CliqueEntrarGrupo', {source: 'botao_topo', destination: 'Grupo', content_name: 'Quiz Achados Que Valem', skipped: true});
-            }
-            window.location.href = GROUP_LINK;
-          });
+        if (modalClose) {
+          modalClose.addEventListener("click", function () { modalOverlay.classList.remove("show"); });
+        }
+        if (modalOverlay) {
+          modalOverlay.addEventListener("click", function (e) { if (e.target === modalOverlay) modalOverlay.classList.remove("show"); });
         }
 
         btnGroup.addEventListener("click", function (e) {
           if (btnGroup.classList.contains("disabled")) {
             e.preventDefault();
-            hint.classList.add("show");
-            hint.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (modalOverlay) modalOverlay.classList.add("show");
             return;
           }
           e.preventDefault();
