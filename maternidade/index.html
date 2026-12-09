@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Quiz Mães e Bebês — Escolha suas promoções</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f7f0;
+        --surface: #ffffff;
+        --surface-2: #eef4ea;
+        --ink: #122b1d;
+        --ink-soft: #5a6f5e;
+        --line: #cfdcc9;
+        --gold: #d9a91f;
+        --gold-light: #f6dc8a;
+        --gold-text: #8a6d10;
+        --gold-deep: #b8860b;
+        --gold-tint: rgba(217, 169, 31, .14);
+        --green-bright: #25d366;
+        --orange: #ff6b1a;
+        --shadow: 0 10px 28px rgba(18, 43, 29, .14);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.45;
+      }
+      button, input { font: inherit; }
+      button { min-height: 2.75rem; }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 48px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background:
+          radial-gradient(120% 130% at 85% -10%, rgba(230, 185, 63, .16) 0%, rgba(230, 185, 63, 0) 55%),
+          linear-gradient(160deg, #0a3520 0%, #04150d 78%);
+        color: #f7f2df;
+        margin: 0 -16px;
+        padding: 30px 20px 30px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 2px solid var(--gold-deep);
+      }
+      .group-tag {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(230, 185, 63, .12);
+        border: 1px solid rgba(230, 185, 63, .5);
+        color: var(--gold-light);
+        font-weight: 700; font-size: .82rem;
+        padding: 6px 12px; border-radius: 999px;
+      }
+      .group-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-bright); }
+      .hero-brand { font-weight: 900; font-size: 1.02rem; letter-spacing: .02em; color: #fff; margin-top: 10px; }
+      .hero-brand span { color: var(--gold); }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.75rem, 6.2vw, 2.7rem);
+        font-weight: 900;
+        line-height: 1.08;
+        letter-spacing: -.01em;
+        max-width: 16ch;
+      }
+      .hero h1 em {
+        font-style: normal;
+        background: linear-gradient(100deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p { margin: 0; max-width: 52ch; color: #cfdcc9; font-size: 1.02rem; }
+      .hero p strong { color: #ffffff; }
+
+      /* ---------- Sections ---------- */
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 22px 18px;
+        margin-top: 20px;
+      }
+      .step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+      .step-num {
+        flex: none;
+        width: 34px; height: 34px;
+        border-radius: 10px;
+        background: linear-gradient(140deg, var(--gold-light), var(--gold-deep));
+        color: #221a02;
+        font-weight: 900; font-size: 1.05rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        transform: translateY(6px);
+      }
+      .step-head h2 { margin: 0; font-size: 1.28rem; font-weight: 800; line-height: 1.2; flex: 1 1 220px; }
+      .step-sub { margin: 0 0 16px 46px; color: var(--ink-soft); font-size: .95rem; }
+      .counter {
+        margin-left: auto; flex: none;
+        font-size: .85rem; font-weight: 700; color: var(--ink-soft);
+        background: var(--surface-2); border: 1px solid var(--line);
+        padding: 5px 11px; border-radius: 999px;
+      }
+      .counter b { color: var(--gold); }
+
+      /* ---------- Subcategorias ---------- */
+      .subcat {
+        border: 2px solid var(--line);
+        background: var(--surface-2);
+        border-radius: 14px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .subcat.selected { border-color: var(--gold); background: var(--gold-tint); }
+      .subcat.partial { border-color: var(--gold); }
+      .sub-head { display: flex; align-items: stretch; }
+      .sub-select {
+        flex: 1;
+        display: flex; align-items: center; gap: 12px;
+        background: none; border: none; cursor: pointer;
+        padding: 14px 6px 14px 14px;
+        text-align: left; color: var(--ink);
+        min-height: 3.4rem;
+      }
+      .sub-select .s-icon {
+        flex: none;
+        width: 40px; height: 40px; border-radius: 12px;
+        background: var(--gold);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .sub-select .s-icon svg { width: 24px; height: 24px; stroke: #221a02; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .sub-select .s-name { font-weight: 800; font-size: 1.02rem; line-height: 1.25; }
+      .sub-select .s-hint { display: block; font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+      .sub-select .s-check {
+        flex: none;
+        width: 24px; height: 24px; border-radius: 50%;
+        background: var(--gold); color: #221a02;
+        display: none; align-items: center; justify-content: center;
+      }
+      .sub-select .s-check svg { width: 14px; height: 14px; stroke: #221a02; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .subcat.selected .sub-select .s-check { display: inline-flex; }
+      .sub-select .s-count {
+        flex: none;
+        font-size: .8rem; font-weight: 800; color: var(--gold-text);
+        background: rgba(217, 169, 31, .16);
+        border: 1px solid rgba(217, 169, 31, .4);
+        padding: 4px 9px; border-radius: 999px;
+        display: none;
+      }
+      .subcat.partial .sub-select .s-count { display: inline-block; }
+      .sub-toggle {
+        flex: none;
+        width: 52px;
+        background: none; border: none; border-left: 1px solid var(--line);
+        cursor: pointer; color: var(--ink-soft);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .sub-toggle svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+      .subcat.open .sub-toggle svg { transform: rotate(180deg); }
+      .sub-products {
+        display: none;
+        padding: 4px 14px 14px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .subcat.open .sub-products { display: grid; }
+      .chip {
+        border: 2px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        padding: 11px 10px;
+        cursor: pointer;
+        text-align: center;
+        color: var(--ink);
+        font-weight: 700; font-size: .9rem; line-height: 1.25;
+        transition: border-color .15s ease, background .15s ease;
+        min-height: 2.9rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .chip:active { transform: scale(.97); }
+      .chip.selected { border-color: var(--gold); background: var(--gold-tint); }
+
+      .other-field {
+        margin-top: 20px;
+        background: rgba(230, 185, 63, .13);
+        border: 2px solid var(--gold);
+        border-radius: 14px;
+        padding: 16px 14px 14px;
+        box-shadow: 0 0 0 4px rgba(230, 185, 63, .14), 0 10px 24px rgba(0, 0, 0, .30);
+        animation: otherGlow 2.2s ease-in-out infinite;
+      }
+      @keyframes otherGlow {
+        0%, 100% { box-shadow: 0 0 0 3px rgba(230, 185, 63, .12), 0 8px 20px rgba(0,0,0,.25); }
+        50% { box-shadow: 0 0 0 6px rgba(230, 185, 63, .22), 0 0 22px rgba(230, 185, 63, .28), 0 8px 20px rgba(0,0,0,.25); }
+      }
+      .other-field label {
+        display: flex; align-items: center; gap: 8px;
+        font-weight: 900; font-size: 1.05rem; line-height: 1.25;
+        margin-bottom: 6px; color: var(--gold-text);
+      }
+      .other-field label::before {
+        content: "✎";
+        flex: none;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--gold); color: #221a02;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 1rem; font-weight: 900;
+      }
+      .other-help { margin: 0 0 10px 36px; color: var(--ink); font-size: .9rem; font-weight: 600; line-height: 1.35; }
+      .other-field input {
+        width: 100%;
+        border: 2px solid var(--gold);
+        border-radius: 12px;
+        background: #ffffff;
+        color: var(--ink);
+        padding: 15px 14px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        min-height: 3.4rem;
+        box-shadow: inset 0 2px 8px rgba(18,43,29,.08);
+      }
+      .other-field input::placeholder { color: #8a7a3a; opacity: 1; font-weight: 600; }
+      .other-field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(217,169,31,.28), inset 0 2px 8px rgba(18,43,29,.08); background: #fffdf4; }
+
+      /* ---------- Finish ---------- */
+      .finish {
+        background: #ffffff;
+        color: var(--ink);
+        border: 2px solid var(--gold);
+      }
+      .finish h2 { margin: 0 0 8px; font-size: 1.35rem; font-weight: 900; line-height: 1.2; }
+      .finish p { margin: 0 0 18px; color: var(--ink-soft); }
+      .finish p strong { color: var(--ink); }
+      .finish .summary {
+        background: rgba(230, 185, 63, .08);
+        border: 1px solid rgba(230, 185, 63, .35);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: .94rem;
+        margin-bottom: 18px;
+        display: none;
+      }
+      .finish .summary.show { display: block; }
+      .finish .summary b { color: var(--gold-text); }
+      .btn {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%;
+        border-radius: 16px;
+        font-weight: 800; font-size: 1.05rem;
+        padding: 15px 16px;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        min-height: 3.4rem;
+        transition: opacity .15s ease;
+      }
+      .btn svg { width: 26px; height: 26px; flex: none; }
+      .btn-group {
+        background: linear-gradient(180deg, #2fe673 0%, var(--green-bright) 55%, #1eb85a 100%);
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 16px 14px;
+        min-height: 4.6rem;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        text-align: center;
+        border: 3px solid var(--gold);
+        box-shadow: 0 0 0 3px rgba(230, 185, 63, .35), 0 0 28px rgba(37, 211, 102, .45), 0 12px 28px rgba(0, 0, 0, .35);
+        animation: ctaPulse 2s ease-in-out infinite;
+      }
+      .btn-group::after {
+        content: "";
+        position: absolute; top: 0; left: -90%;
+        width: 60%; height: 100%;
+        background: linear-gradient(100deg, transparent, rgba(255,255,255,.9), transparent);
+        transform: skewX(-20deg);
+        animation: ctaShine 1.8s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .btn-group .btn-main {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        font-size: 1.25rem; font-weight: 900; line-height: 1.1; letter-spacing: -.01em;
+        position: relative; z-index: 2;
+      }
+      .btn-group .btn-sub {
+        font-size: .92rem; font-weight: 700; line-height: 1.3;
+        opacity: .95; position: relative; z-index: 2; max-width: 36ch;
+      }
+      @keyframes ctaPulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(217,169,31,.4), 0 0 26px rgba(37,211,102,.5), 0 12px 28px rgba(0,0,0,.25); }
+        50% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(217,169,31,.3), 0 0 46px rgba(37,211,102,.75), 0 12px 28px rgba(0,0,0,.25); }
+      }
+      @keyframes ctaShine {
+        0% { left: -90%; }
+        55%, 100% { left: 135%; }
+      }
+      .btn-group:active { transform: scale(.98); }
+      .btn.disabled { opacity: .85; }
+      .btn.disabled::after { display: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .btn-group, .other-field { animation: none; }
+        .btn-group::after { animation: none; display: none; }
+      }
+      .btn-note { font-size: .85rem; color: var(--ink-soft); text-align: center; margin: 12px 0 0; }
+
+      /* ---------- Entrada direta ---------- */
+      .skip-card { text-align: center; background: linear-gradient(180deg, #fff8e1, #fffdf4); border: 2px solid var(--gold); box-shadow: 0 0 0 4px rgba(217,169,31,.14), var(--shadow); }
+      .skip-text { margin: 0; font-size: 1.32rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
+      .skip-text strong { color: var(--gold-text); }
+      .cta-wrap { position: relative; margin-top: 14px; }
+      .btn-badge {
+        position: absolute; top: -12px; right: 12px; z-index: 3;
+        background: linear-gradient(180deg, #ffe27a, var(--gold));
+        color: #221a02; font-size: .8rem; font-weight: 900; letter-spacing: .05em; text-transform: uppercase;
+        padding: 6px 12px; border-radius: 999px;
+        box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 18px rgba(217,169,31,.65);
+        transform: rotate(2deg);
+        animation: badgePulse 1.6s ease-in-out infinite;
+      }
+      @keyframes badgePulse { 0%, 100% { transform: rotate(2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.08); } }
+      .spots { margin: 0 0 14px; }
+      .spots-top { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; color: #3d5a44; margin-bottom: 6px; }
+      .spots-top b { color: var(--gold-text); }
+      .spots-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+      .spots-bar i { display: block; height: 100%; width: 95%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), #ff9d2e); animation: spotsPulse 1.6s ease-in-out infinite; }
+      @keyframes spotsPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+      .spots-left { margin: 8px 0 0; font-size: .95rem; font-weight: 800; color: #8a5a00; text-align: center; }
+      .spots-left b { color: #c77f0a; }
+      .btn-free { text-align: center; font-weight: 900; color: var(--gold-text); margin: 12px 0 0; font-size: .98rem; letter-spacing: .02em; }
+      .modal-overlay { position: fixed; inset: 0; background: rgba(4, 21, 13, .65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+      .modal-overlay.show { display: flex; }
+      .modal { background: #ffffff; border: 2px solid var(--gold); border-radius: 18px; box-shadow: var(--shadow); max-width: 420px; width: 100%; padding: 26px 20px 22px; text-align: center; }
+      .modal-text { margin: 0 0 20px; font-size: 1.18rem; font-weight: 800; line-height: 1.4; color: var(--ink); }
+      .modal-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 12px 30px; border-radius: 14px; border: none; cursor: pointer; background: linear-gradient(180deg, #2fe673, #1eb85a); color: #ffffff; font-weight: 900; font-size: 1.05rem; }
+
+      footer { text-align: center; color: var(--ink-soft); font-size: .85rem; margin-top: 26px; }
+      footer b { color: var(--gold); font-weight: 700; }
+    </style>
+    <!-- Meta Pixel — mesmo ID do Achados Que Valem -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1455099743203745');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1455099743203745&ev=PageView&noscript=1" /></noscript>
+    <!-- /Meta Pixel -->
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <div>
+          <span class="group-tag"><span class="dot"></span> Grupo de Mães e Bebês no WhatsApp</span>
+          <div class="hero-brand">MÃES <span>E BEBÊS</span></div>
+        </div>
+        <h1>Nesse grupo, é <em>você</em> quem escolhe as promoções.</h1>
+        <p>Receba todo dia <strong>ofertas de bebê, de casa e de maternidade</strong> que valem pra você e pro seu pequeno.</p>
+      </header>
+
+      <!-- Instrução — entrar só no final, após marcar -->
+      <section class="card skip-card" aria-label="Como entrar no grupo">
+        <p class="skip-text"><strong>Marque abaixo o que você quer ver em promoção</strong> e depois clique para <strong>entrar no grupo</strong> no final da página.</p>
+      </section>
+
+      <!-- Pergunta única — categorias e produtos -->
+      <section class="card" aria-labelledby="q1-title">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2 id="q1-title">O que você quer ver em promoção?</h2>
+          <span class="counter" id="counter"><b>0</b> selecionados</span>
+        </div>
+        <p class="step-sub">Toque numa categoria pra marcar tudo de uma vez — ou toque na setinha pra abrir e escolher só os produtos que você quer.</p>
+        <div id="subcats"></div>
+
+        <div class="other-field">
+          <label for="other">Não achou o que você procura?</label>
+          <p class="other-help">Digite aqui que a gente busca a promoção pra você.</p>
+          <input type="text" id="other" placeholder="Digite aqui o produto que você procura…" autocomplete="off" maxlength="120" />
+        </div>
+      </section>
+
+      <!-- Final -->
+      <section class="card finish" aria-labelledby="finish-title">
+        <h2 id="finish-title">Pronto! Agora é só entrar no grupo</h2>
+        <p>Suas escolhas já vão junto. É só confirmar no WhatsApp.</p>
+        <div class="summary" id="summary"></div>
+        <div class="spots">
+          <div class="spots-top"><span>Vagas preenchidas hoje</span><b id="spotsPct">95%</b></div>
+          <div class="spots-bar"><i id="spotsFill"></i></div>
+          <p class="spots-left">⚡ Restam <b id="spotsLeft">5</b> vagas hoje</p>
+        </div>
+        <div class="cta-wrap">
+          <span class="btn-badge">100% grátis</span>
+          <a class="btn btn-group disabled" id="btnGroup" href="https://chat.whatsapp.com/H4XJPem3YUpCcGQKo9ANoi" target="_blank" rel="noopener">
+          <span class="btn-main">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+            Entrar no grupo gratuito agora
+          </span>
+          <span class="btn-sub">Suas escolhas vão junto pra gente</span>
+          </a>
+        </div>
+        <p class="btn-free">100% gratuito • Sem compromisso</p>
+        <p class="btn-note">Só os administradores enviam ofertas — você compra direto na Shopee, no Mercado Livre e na TikTok Shop.</p>
+      </section>
+
+      <footer><b>Mães e Bebês</b> · Promoções novas todos os dias</footer>
+    </div>
+
+    <!-- Pop-up — tentar entrar sem marcar -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalText">
+      <div class="modal">
+        <p class="modal-text" id="modalText">Marque as opções que você gosta de ver em promoção antes de entrar no grupo.</p>
+        <button type="button" class="modal-btn" id="modalClose">Entendi</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // ---------- Configuração ----------
+        // Link do grupo de maternidade no WhatsApp (criado pelo Tone).
+        var GROUP_LINK = "https://chat.whatsapp.com/H4XJPem3YUpCcGQKo9ANoi";
+        // Google Form "Quiz Maternidade — Respostas" (respostas invisíveis).
+        var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd9Q9E-AfdlclN178vbwQz6rTSktrKfpOwF0PqCiw3pSY9gqA/formResponse";
+        var ENTRY_SUBCATS = "entry.1969161379";
+        var ENTRY_PRODUTOS = "entry.1842988426";
+        var ENTRY_OUTRO = "entry.65991370";
+
+        var ICONS = {
+          ac: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><path d="M6 8h.01M9.5 8h.01"/><path d="M7 15c0 1.5-1 1.5-1 3M12 15c0 1.5-1 1.5-1 3M17 15c0 1.5-1 1.5-1 3"/></svg>',
+          eletro: '<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v3.2L8.6 9v9.5A2.5 2.5 0 0 0 11.1 21h1.8a2.5 2.5 0 0 0 2.5-2.5V9L14 6.2V3"/><path d="M8.6 13h6.8M17.5 8.5c1.8.6 3 2 3 3.9 0 2.3-1.9 4.1-4.2 4.1"/></svg>',
+          stroller: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M6 18h12M8 18l-2-8h13l-2.5 8M6 10L4 5h3.5M13 10V6.5A2.5 2.5 0 0 1 15.5 4H19"/></svg>',
+          cosmetic: '<svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M9.5 7h5V21h-5zM9.5 11h5M9.5 15h5"/></svg>',
+          hygiene: '<svg viewBox="0 0 24 24"><path d="M12 3s5 4.6 5 9a5 5 0 0 1-10 0c0-4.4 5-9 5-9Z"/><path d="M9.5 12.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
+          clothes: '<svg viewBox="0 0 24 24"><path d="M8.5 4 3 7.5l2 3.5 2-1v10h10V10l2 1 2-3.5L15.5 4a3.5 3.5 0 0 1-7 0Z"/></svg>',
+          crib: '<svg viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 8h16M4 16h16M7 8v8M11 8v8M15 8v8"/></svg>'
+        };
+
+        var SUBCATS = [
+          { name: "Ar-condicionado", icon: "ac", products: ["Ar-condicionado 9000 BTUs", "Ar-condicionado 12000 BTUs", "Ar-condicionado portátil", "Climatizador"] },
+          { name: "Eletrodomésticos", icon: "eletro", products: ["Liquidificador", "Smart TV", "Celular", "Batedeira", "Air fryer", "Cafeteira"] },
+          { name: "Carrinho de bebê", icon: "stroller", products: ["Carrinho de bebê", "Bebê conforto", "Cadeirinha de carro", "Andador"] },
+          { name: "Cosméticos pra bebê", icon: "cosmetic", products: ["Shampoo de bebê", "Sabonete de bebê", "Pomada para assadura", "Óleo e loção de bebê"] },
+          { name: "Higiene", icon: "hygiene", products: ["Fralda", "Lenço umedecido", "Sabonete líquido", "Álcool 70"] },
+          { name: "Roupinha de bebê", icon: "clothes", products: ["Body", "Macacão", "Vestido de bebê", "Calça e short", "Meia e sapatinho"] },
+          { name: "Berço", icon: "crib", products: ["Berço", "Colchão para berço", "Kit berço", "Mosquiteiro"] }
+        ];
+
+        // Estado: para cada subcategoria, um Set com os índices dos produtos marcados.
+        var state = SUBCATS.map(function () { return new Set(); });
+
+        var container = document.getElementById("subcats");
+        var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+        var chevronSvg = '<svg viewBox="0 0 24 24"><path d="M6 9.5 12 15l6-5.5"/></svg>';
+
+        SUBCATS.forEach(function (sc, i) {
+          var wrap = document.createElement("div");
+          wrap.className = "subcat";
+          wrap.id = "subcat-" + i;
+
+          var head = document.createElement("div");
+          head.className = "sub-head";
+
+          var sel = document.createElement("button");
+          sel.type = "button";
+          sel.className = "sub-select";
+          sel.setAttribute("aria-pressed", "false");
+          sel.innerHTML = '<span class="s-icon">' + ICONS[sc.icon] + '</span>' +
+            '<span><span class="s-name">' + sc.name + '</span>' +
+            '<span class="s-hint">Toque pra marcar tudo</span></span>' +
+            '<span class="s-count"></span>' +
+            '<span class="s-check">' + checkSvg + '</span>';
+          sel.addEventListener("click", function () { toggleSubcat(i); });
+
+          var tog = document.createElement("button");
+          tog.type = "button";
+          tog.className = "sub-toggle";
+          tog.setAttribute("aria-label", "Ver produtos de " + sc.name);
+          tog.setAttribute("aria-expanded", "false");
+          tog.innerHTML = chevronSvg;
+          tog.addEventListener("click", function () {
+            var open = wrap.classList.toggle("open");
+            tog.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+
+          head.appendChild(sel);
+          head.appendChild(tog);
+          wrap.appendChild(head);
+
+          var prods = document.createElement("div");
+          prods.className = "sub-products";
+          sc.products.forEach(function (p, j) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip";
+            chip.setAttribute("aria-pressed", "false");
+            chip.textContent = p;
+            chip.addEventListener("click", function () { toggleProduct(i, j, chip); });
+            prods.appendChild(chip);
+          });
+          wrap.appendChild(prods);
+          container.appendChild(wrap);
+        });
+
+        function toggleSubcat(i) {
+          var all = state[i].size === SUBCATS[i].products.length;
+          state[i] = all ? new Set() : new Set(SUBCATS[i].products.map(function (_, k) { return k; }));
+          syncSubcat(i);
+          refresh();
+        }
+
+        function toggleProduct(i, j, chip) {
+          if (state[i].has(j)) state[i].delete(j); else state[i].add(j);
+          chip.classList.toggle("selected", state[i].has(j));
+          chip.setAttribute("aria-pressed", state[i].has(j) ? "true" : "false");
+          syncSubcat(i);
+          refresh();
+        }
+
+        function syncSubcat(i) {
+          var wrap = document.getElementById("subcat-" + i);
+          var n = state[i].size;
+          var total = SUBCATS[i].products.length;
+          wrap.classList.toggle("selected", n === total && total > 0);
+          wrap.classList.toggle("partial", n > 0 && n < total);
+          var selBtn = wrap.querySelector(".sub-select");
+          selBtn.setAttribute("aria-pressed", n === total ? "true" : "false");
+          var countEl = wrap.querySelector(".s-count");
+          countEl.textContent = n + "/" + total;
+          wrap.querySelectorAll(".chip").forEach(function (chip, j) {
+            chip.classList.toggle("selected", state[i].has(j));
+            chip.setAttribute("aria-pressed", state[i].has(j) ? "true" : "false");
+          });
+        }
+
+        var otherInput = document.getElementById("other");
+        otherInput.addEventListener("input", refresh);
+
+        var counter = document.getElementById("counter");
+        var summary = document.getElementById("summary");
+        var btnGroup = document.getElementById("btnGroup");
+        var modalOverlay = document.getElementById("modalOverlay");
+        var modalClose = document.getElementById("modalClose");
+        var completedFired = false;
+
+        function chosenSubcats() {
+          var list = [];
+          SUBCATS.forEach(function (sc, i) { if (state[i].size > 0) list.push(sc.name); });
+          return list;
+        }
+
+        function chosenProducts() {
+          var list = [];
+          SUBCATS.forEach(function (sc, i) {
+            state[i].forEach(function (j) { list.push(sc.products[j]); });
+          });
+          return list;
+        }
+
+        function totalSelected() {
+          var n = 0;
+          state.forEach(function (s) { n += s.size; });
+          return n;
+        }
+
+        function refresh() {
+          var subcats = chosenSubcats();
+          var products = chosenProducts();
+          var other = otherInput.value.trim();
+          var total = totalSelected();
+          counter.innerHTML = "<b>" + total + "</b> selecionado" + (total === 1 ? "" : "s");
+
+          var valid = total > 0 || other !== "";
+          if (valid && !completedFired && window.fbq) {
+            completedFired = true;
+            fbq('trackCustom', 'QuizCompleted', {content_name: 'Quiz Maternidade', subcategorias: subcats.join(', '), products: products.join(', '), other: other});
+          }
+          btnGroup.classList.toggle("disabled", !valid);
+
+          if (subcats.length || products.length || other) {
+            var parts = [];
+            if (subcats.length) parts.push("Categorias: <b>" + subcats.join(", ") + "</b>");
+            if (products.length) parts.push("Produtos: <b>" + products.join(", ") + "</b>");
+            if (other) parts.push("Também procuro: <b>" + other.replace(/</g, "&lt;") + "</b>");
+            summary.innerHTML = parts.join("<br>");
+            summary.classList.add("show");
+          } else {
+            summary.classList.remove("show");
+          }
+        }
+
+        if (modalClose) {
+          modalClose.addEventListener("click", function () { modalOverlay.classList.remove("show"); });
+        }
+        if (modalOverlay) {
+          modalOverlay.addEventListener("click", function (e) { if (e.target === modalOverlay) modalOverlay.classList.remove("show"); });
+        }
+
+        btnGroup.addEventListener("click", function (e) {
+          if (btnGroup.classList.contains("disabled")) {
+            e.preventDefault();
+            if (modalOverlay) modalOverlay.classList.add("show");
+            return;
+          }
+          e.preventDefault();
+          var params = new URLSearchParams();
+          params.append(ENTRY_SUBCATS, chosenSubcats().join(", "));
+          params.append(ENTRY_PRODUTOS, chosenProducts().join(", "));
+          var otherText = otherInput.value.trim();
+          if (otherText) params.append(ENTRY_OUTRO, otherText);
+          var body = params.toString();
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(FORM_URL, new Blob([body], {type: "application/x-www-form-urlencoded"}));
+          } else {
+            fetch(FORM_URL, {method: "POST", mode: "no-cors", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: body}).catch(function () {});
+          }
+          if (window.fbq) {
+            fbq('track', 'Lead', {content_name: 'Quiz Maternidade', source: 'botao_grupo'});
+            fbq('trackCustom', 'CliqueEntrarGrupo', {source: 'botao', destination: 'Grupo', content_name: 'Quiz Maternidade', subcategorias: chosenSubcats().join(', '), products: chosenProducts().join(', ')});
+          }
+          window.location.href = GROUP_LINK;
+        });
+
+        btnGroup.href = GROUP_LINK;
+        refresh();
+
+        // Escassez dinâmica: a cada visita, percentual entre 94% e 98% e vagas entre 2 e 6.
+        var spotsPct = 94 + Math.floor(Math.random() * 5);
+        var spotsLeft = 2 + Math.floor(Math.random() * 5);
+        var spotsPctEl = document.getElementById("spotsPct");
+        var spotsFillEl = document.getElementById("spotsFill");
+        var spotsLeftEl = document.getElementById("spotsLeft");
+        if (spotsPctEl) spotsPctEl.textContent = spotsPct + "%";
+        if (spotsFillEl) spotsFillEl.style.width = spotsPct + "%";
+        if (spotsLeftEl) spotsLeftEl.textContent = spotsLeft;
+      })();
+    </script>
+  </body>
+</html>
