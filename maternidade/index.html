@@ -101,24 +101,7 @@
         padding: 22px 18px;
         margin-top: 20px;
       }
-      .step-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
-      .step-num {
-        flex: none;
-        width: 34px; height: 34px;
-        border-radius: 10px;
-        background: linear-gradient(140deg, var(--rose-light), var(--rose-deep));
-        color: #ffffff;
-        font-weight: 900; font-size: 1.05rem;
-        display: inline-flex; align-items: center; justify-content: center;
-        transform: translateY(6px);
-      }
-      .step-head h2 { margin: 0; font-size: 1.28rem; font-weight: 800; line-height: 1.2; flex: 1 1 220px; }
-      .step-sub { margin: 0 0 16px 46px; color: var(--ink-soft); font-size: .95rem; }
-      .howto { display: grid; gap: 8px; margin: 0 0 16px 46px; }
-      .howto div { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: .92rem; font-weight: 600; line-height: 1.35; }
-      .howto .howto-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--rose); color: #ffffff; display: flex; align-items: center; justify-content: center; }
-      .howto .howto-ic svg { width: 16px; height: 16px; stroke: #ffffff; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-      .howto b { color: var(--rose-text); }
+      .counter-row { display: flex; justify-content: flex-end; margin-bottom: 12px; }
       .counter {
         margin-left: auto; flex: none;
         font-size: .85rem; font-weight: 700; color: var(--ink-soft);
@@ -386,16 +369,9 @@
       </header>
 
       <!-- Pergunta única — categorias e produtos -->
-      <section class="card" aria-labelledby="q1-title">
-        <div class="step-head">
-          <span class="step-num">1</span>
-          <h2 id="q1-title">O que você quer ver em promoção?</h2>
+      <section class="card">
+        <div class="counter-row">
           <span class="counter" id="counter"><b>0</b> selecionados</span>
-        </div>
-        <p class="step-sub">Toque numa categoria pra marcar tudo de uma vez — ou toque na setinha pra abrir e escolher só os produtos que você quer.</p>
-        <div class="howto" aria-label="Como escolher">
-          <div><span class="howto-ic"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>Toque no nome da categoria</b> — marca a categoria toda de uma vez.</span></div>
-          <div><span class="howto-ic"><svg viewBox="0 0 24 24"><path d="M6 9.5 12 15l6-5.5"/></svg></span><span><b>Toque na setinha “ver”</b> — abre a categoria e você escolhe só os produtos que quer.</span></div>
         </div>
         <div id="subcats"></div>
 
